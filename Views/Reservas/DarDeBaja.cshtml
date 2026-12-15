@@ -1,0 +1,65 @@
+﻿
+@model DidiViaja.Models.Reserva
+@using DidiViaja.Controllers
+
+@{
+    ViewData["Title"] = "Dar de baja reserva";
+
+    var viaje = ViajesController.ObtenerViajes()
+        .FirstOrDefault(v => v.ViajeId == Model.ViajeId);
+}
+
+<div class="contenido-principal">
+
+    <h2>Dar de baja reserva</h2>
+
+    <div class="alert alert-warning">
+        ¿Está seguro de que desea dar de baja esta reserva?
+        La información histórica se conservará en el sistema.
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Viaje asociado</dt>
+                <dd class="col-sm-8">
+                    @(viaje != null ? viaje.NombreViaje : "No disponible")
+                </dd>
+
+                <dt class="col-sm-4">Tipo de servicio</dt>
+                <dd class="col-sm-8">@Model.TipoServicio</dd>
+
+                <dt class="col-sm-4">Proveedor</dt>
+                <dd class="col-sm-8">@Model.Proveedor</dd>
+
+                <dt class="col-sm-4">Fecha del servicio</dt>
+                <dd class="col-sm-8">
+                    @Model.FechaServicio.ToString("dd/MM/yyyy")
+                </dd>
+
+                <dt class="col-sm-4">Estado actual</dt>
+                <dd class="col-sm-8">@Model.Estado</dd>
+
+            </dl>
+
+            <form asp-action="DarDeBajaConfirmar" method="post">
+
+                <input type="hidden" asp-for="ReservaId" />
+
+                <button type="submit" class="btn btn-danger">
+                    Confirmar baja
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

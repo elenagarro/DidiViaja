@@ -1,0 +1,112 @@
+﻿@model DidiViaja.Models.Acompanante
+
+@{
+    ViewData["Title"] = "Desactivar acompañante";
+}
+
+<div class="mb-4">
+
+    <h1>
+        <i class="bi bi-person-dash" aria-hidden="true"></i>
+        Desactivar acompañante
+    </h1>
+
+    <p>
+        Confirme la desactivación del acompañante seleccionado.
+    </p>
+
+</div>
+
+<div class="card">
+
+    <div class="card-header">
+        <h2 class="mb-0">Información del acompañante</h2>
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <strong>Nombre completo:</strong>
+
+                <p>@Model.Nombre @Model.Apellidos</p>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <strong>Cliente asociado:</strong>
+
+                <p>@ViewBag.NombreCliente</p>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <strong>Estado actual:</strong>
+
+                <span class="estado-activo">Activo</span>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <strong>Nuevo estado:</strong>
+
+                <span class="estado-inactivo">Inactivo</span>
+
+            </div>
+
+        </div>
+
+        <div class="seccion-secundaria mb-4">
+
+            <h2>Confirmar desactivación</h2>
+
+            <p>
+                ¿Está segura de que desea desactivar este acompañante?
+            </p>
+
+            <p>
+                El acompañante quedará inactivo y no deberá ser
+                considerado para nuevos viajes.
+            </p>
+
+            <p class="mb-0">
+                Su información y el historial de los viajes en los
+                que participó se conservarán.
+            </p>
+
+        </div>
+
+        <form asp-action="Desactivar" method="post">
+
+            <input type="hidden"
+                   name="id"
+                   value="@Model.AcompananteId" />
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <button type="submit" class="btn btn-acento">
+
+                    <i class="bi bi-person-dash" aria-hidden="true"></i>
+                    Confirmar desactivación
+
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+
+                    <i class="bi bi-x-circle" aria-hidden="true"></i>
+                    Cancelar
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

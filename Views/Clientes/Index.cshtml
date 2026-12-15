@@ -1,0 +1,118 @@
+﻿@model IEnumerable<DidiViaja.Models.Cliente>
+
+@{
+    ViewData["Title"] = "Gestión de clientes";
+}
+
+<div class="mb-4">
+    <h1>
+        <i class="bi bi-person" aria-hidden="true"></i>
+        Gestión de clientes
+    </h1>
+    <p>Consulte y administre la información de los clientes de Didi Viaja.</p>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h2 class="mb-0">Clientes registrados</h2>
+
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="bi bi-person-plus" aria-hidden="true"></i>
+                Registrar cliente
+            </a>
+        </div>
+    </div>
+
+    <div class="card-body">
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="alert alert-success" role="status">
+                @TempData["Mensaje"]
+            </div>
+        }
+
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Apellidos</th>
+                        <th scope="col">Correo electrónico</th>
+                        <th scope="col">Teléfono</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var cliente in Model)
+                    {
+                        <tr>
+                            <td>@cliente.Nombre</td>
+                            <td>@cliente.Apellidos</td>
+                            <td>@cliente.Correo</td>
+                            <td>@cliente.Telefono</td>
+                            <td>
+                                @if (cliente.Activo)
+                                {
+                                    <span class="estado-activo">Activo</span>
+                                }
+                                else
+                                {
+                                    <span class="estado-inactivo">Inactivo</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-2">
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@cliente.ClienteId"
+                                       class="btn btn-primary btn-sm">
+                                        <i class="bi bi-eye" aria-hidden="true"></i>
+                                        Consultar
+                                    </a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@cliente.ClienteId"
+                                       class="btn btn-secondary btn-sm">
+                                        <i class="bi bi-pencil" aria-hidden="true"></i>
+                                        Editar
+                                    </a>
+
+                                    <a asp-action="CambiarEstado"
+                                       asp-route-id="@cliente.ClienteId"
+                                       class="btn btn-acento btn-sm">
+                                        @if (cliente.Activo)
+                                        {
+                                            <i class="bi bi-person-dash" aria-hidden="true"></i>
+                                            <span>Desactivar</span>
+                                        }
+                                        else
+                                        {
+                                            <i class="bi bi-person-check" aria-hidden="true"></i>
+                                            <span>Activar</span>
+                                        }
+                                    </a>
+
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <p class="mb-0">
+            Total de clientes registrados: @Model.Count()
+        </p>
+
+    </div>
+</div>
+
+<a asp-controller="Home" asp-action="Index"
+   class="btn btn-secondary">
+    <i class="bi bi-arrow-left" aria-hidden="true"></i>
+    Volver al inicio
+</a>

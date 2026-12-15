@@ -1,0 +1,124 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="mb-4">
+    <h1>Bienvenida a Didi Viaja</h1>
+    <p>Sistema de Gestión de Viajes y Reservas</p>
+</div>
+
+<div class="seccion-secundaria mb-4">
+    <h2>Panel principal</h2>
+    <p class="mb-0">
+        Seleccione el módulo que desea consultar o administrar.
+    </p>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-6 col-lg-4">
+        <div class="tarjeta-modulo">
+            <i class="bi bi-person icono-modulo" aria-hidden="true"></i>
+            <h2>Clientes</h2>
+            <p>
+                Registro, consulta y actualización de la información
+                personal y de contacto de los clientes.
+            </p>
+            <a asp-controller="Clientes" asp-action="Index"
+               class="btn btn-primary">
+                Gestionar clientes
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="tarjeta-modulo">
+            <i class="bi bi-people icono-modulo" aria-hidden="true"></i>
+            <h2>Acompañantes</h2>
+            <p>
+                Administración de las personas que acompañan
+                a los clientes durante sus viajes.
+            </p>
+            <a asp-controller="Acompanantes" asp-action="Index"
+               class="btn btn-primary">
+                Gestionar acompañantes
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="tarjeta-modulo">
+            <i class="bi bi-airplane icono-modulo" aria-hidden="true"></i>
+            <h2>Viajes</h2>
+            <p>
+                Registro, consulta y seguimiento de los viajes
+                asociados a cada cliente.
+            </p>
+            <a asp-controller="Viajes" asp-action="Index"
+               class="btn btn-primary">
+                Gestionar viajes
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="tarjeta-modulo">
+            <i class="bi bi-calendar-event icono-modulo" aria-hidden="true"></i>
+            <h2>Reservas y servicios</h2>
+            <p>
+                Control de vuelos, hospedajes, tours, transporte
+                y alquiler de vehículos.
+            </p>
+            <a asp-controller="Reservas" asp-action="Index"
+               class="btn btn-primary">
+                Gestionar reservas
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="tarjeta-modulo">
+            <i class="bi bi-list-check icono-modulo" aria-hidden="true"></i>
+            <h2>Actividades pendientes</h2>
+            <p>
+                Organización y seguimiento de las actividades
+                relacionadas con cada viaje.
+            </p>
+            <a asp-controller="Actividades" asp-action="Index"
+               class="btn btn-primary">
+                Gestionar actividades
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="tarjeta-modulo">
+            <i class="bi bi-bell icono-modulo icono-alerta" aria-hidden="true"></i>
+            <h2>Alertas y recordatorios</h2>
+            <p>
+                Consulta y administración de fechas importantes
+                y recordatorios de los viajes.
+            </p>
+            <a asp-controller="Recordatorios" asp-action="Index"
+               class="btn btn-primary">
+                Consultar recordatorios
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="tarjeta-modulo">
+            <i class="bi bi-globe icono-modulo" aria-hidden="true"></i>
+            <h2>Seguimiento de viajes</h2>
+            <p>
+                Consulta general de los viajes, sus reservas,
+                acompañantes y actividades relacionadas.
+            </p>
+            <a asp-controller="Seguimiento" asp-action="Index"
+               class="btn btn-primary">
+                Consultar seguimiento
+            </a>
+        </div>
+    </div>
+
+</div>

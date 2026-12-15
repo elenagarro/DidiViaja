@@ -1,0 +1,154 @@
+﻿
+@model IEnumerable<DidiViaja.Models.Reserva>
+@using DidiViaja.Controllers
+
+@{
+    ViewData["Title"] = "Gestión de reservas";
+}
+
+<div class="contenido-principal">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Gestión de reservas y servicios</h2>
+            <p class="text-muted">
+                Consulta y administra los servicios contratados para cada viaje.
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-acento">
+            Registrar reserva
+        </a>
+    </div>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Mensaje"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <form asp-action="Index" method="get" class="card card-body mb-4">
+        <div class="row align-items-end">
+            <div class="col-md-7">
+                <label class="form-label">Filtrar por viaje</label>
+                <select name="viajeId" class="form-select"
+                        asp-items="ViewBag.Viajes">
+                    <option value="">Todos los viajes</option>
+                </select>
+            </div>
+
+            <div class="col-md-5 mt-3 mt-md-0">
+                <button type="submit" class="btn btn-acento">
+                    Consultar
+                </button>
+
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    Limpiar
+                </a>
+            </div>
+        </div>
+    </form>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Viaje</th>
+                                <th>Tipo de servicio</th>
+                                <th>Proveedor</th>
+                                <th>Fecha</th>
+                                <th>Horario</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var reserva in Model)
+                            {
+                                var viaje = ViajesController.ObtenerViajes()
+                                    .FirstOrDefault(v => v.ViajeId == reserva.ViajeId);
+
+                                <tr>
+                                    <td>
+                                        @(viaje != null
+                                            ? viaje.NombreViaje
+                                            : "No disponible")
+                                    </td>
+
+                                    <td>@reserva.TipoServicio</td>
+
+                                    <td>@reserva.Proveedor</td>
+
+                                    <td>
+                                        @reserva.FechaServicio.ToString("dd/MM/yyyy")
+                                    </td>
+
+                                    <td>
+                                        @(reserva.HoraInicio.HasValue
+                                            ? reserva.HoraInicio.Value.ToString(@"hh\:mm")
+                                            : "No indicado")
+                                        -
+                                        @(reserva.HoraFin.HasValue
+                                            ? reserva.HoraFin.Value.ToString(@"hh\:mm")
+                                            : "No indicado")
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-info text-dark">
+                                            @reserva.Estado
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <a asp-action="Details"
+                                           asp-route-id="@reserva.ReservaId"
+                                           class="btn btn-sm btn-outline-primary">
+                                            Consultar
+                                        </a>
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@reserva.ReservaId"
+                                           class="btn btn-sm btn-outline-secondary">
+                                            Editar
+                                        </a>
+
+                                        <a asp-action="CambiarEstado"
+                                           asp-route-id="@reserva.ReservaId"
+                                           class="btn btn-sm btn-outline-info">
+                                            Estado
+                                        </a>
+
+                                        <a asp-action="DarDeBaja"
+                                           asp-route-id="@reserva.ReservaId"
+                                           class="btn btn-sm btn-outline-danger">
+                                            Dar de baja
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-4">
+                    <p class="text-muted mb-0">
+                        No hay reservas registradas para mostrar.
+                    </p>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

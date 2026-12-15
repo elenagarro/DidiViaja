@@ -1,0 +1,111 @@
+﻿
+@model DidiViaja.Models.Reserva
+
+@{
+    ViewData["Title"] = "Editar reserva";
+}
+
+<div class="contenido-principal">
+
+    <h2>Editar reserva o servicio</h2>
+    <p class="text-muted">
+        Modifica la información del servicio registrado.
+    </p>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-action="Edit" method="post">
+
+                <input type="hidden" asp-for="ReservaId" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="ViajeId" class="form-label"></label>
+                    <select asp-for="ViajeId" asp-items="ViewBag.Viajes"
+                            class="form-select">
+                        <option value="">Seleccione un viaje</option>
+                    </select>
+                    <span asp-validation-for="ViajeId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="TipoServicio" class="form-label"></label>
+                    <select asp-for="TipoServicio"
+                            asp-items="ViewBag.TiposServicio"
+                            class="form-select">
+                        <option value="">Seleccione el tipo de servicio</option>
+                    </select>
+                    <span asp-validation-for="TipoServicio"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Proveedor" class="form-label"></label>
+                    <input asp-for="Proveedor" class="form-control" />
+                    <span asp-validation-for="Proveedor"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="FechaServicio" class="form-label"></label>
+                    <input asp-for="FechaServicio" type="date"
+                           class="form-control" />
+                    <span asp-validation-for="FechaServicio"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="HoraInicio" class="form-label"></label>
+                        <input asp-for="HoraInicio" type="time"
+                               class="form-control" />
+                        <span asp-validation-for="HoraInicio"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="HoraFin" class="form-label"></label>
+                        <input asp-for="HoraFin" type="time"
+                               class="form-control" />
+                        <span asp-validation-for="HoraFin"
+                              class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Estado" class="form-label"></label>
+                    <select asp-for="Estado" asp-items="ViewBag.Estados"
+                            class="form-select">
+                        <option value="">Seleccione el estado</option>
+                    </select>
+                    <span asp-validation-for="Estado"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-acento">
+                        Guardar cambios
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

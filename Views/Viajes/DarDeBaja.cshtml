@@ -1,0 +1,62 @@
+﻿
+@model DidiViaja.Models.Viaje
+
+@{
+    ViewData["Title"] = "Dar de baja viaje";
+}
+
+<div class="contenido-principal">
+
+    <h2>Dar de baja viaje</h2>
+
+    <div class="alert alert-warning">
+        <strong>Atención:</strong>
+        ¿Está seguro de que desea dar de baja este viaje?
+        Su información histórica se conservará.
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <dl class="row">
+                <dt class="col-sm-4">Nombre del viaje</dt>
+                <dd class="col-sm-8">@Model.NombreViaje</dd>
+
+                <dt class="col-sm-4">Destino</dt>
+                <dd class="col-sm-8">@Model.Destino</dd>
+
+                <dt class="col-sm-4">Fecha de inicio</dt>
+                <dd class="col-sm-8">
+                    @Model.FechaInicio.ToString("dd/MM/yyyy")
+                </dd>
+
+                <dt class="col-sm-4">Fecha de finalización</dt>
+                <dd class="col-sm-8">
+                    @Model.FechaFin.ToString("dd/MM/yyyy")
+                </dd>
+
+                <dt class="col-sm-4">Estado actual</dt>
+                <dd class="col-sm-8">@Model.Estado</dd>
+            </dl>
+
+            <form asp-action="DarDeBajaConfirmar" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="id" value="@Model.ViajeId" />
+
+                <button type="submit" class="btn btn-danger">
+                    Confirmar baja
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,283 @@
+
+:root {
+    --azul-internacional: #173B57;
+    --celeste-cielo: #5DA9C7;
+    --azul-neblina: #D8E8EF;
+    --arena: #E9DCC8;
+    --coral-viajero: #E98267;
+    --gris-grafito: #303C46;
+}
+
+html {
+    font-size: 16px;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    color: var(--gris-grafito);
+    background-color: #f7f9fa;
+    margin: 0;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--azul-internacional);
+}
+
+h2 {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--azul-internacional);
+}
+
+h3, h4, h5, h6 {
+    color: var(--azul-internacional);
+    font-weight: bold;
+}
+
+a {
+    color: var(--azul-internacional);
+}
+
+    a:hover {
+        color: var(--gris-grafito);
+    }
+
+/* Encabezado y navegación */
+
+.navbar-didi {
+    background-color: var(--azul-internacional);
+}
+
+    .navbar-didi .navbar-brand {
+        color: white;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .navbar-didi .nav-link {
+        color: white;
+        font-size: 14px;
+        padding: 10px;
+    }
+
+        .navbar-didi .nav-link:hover {
+            color: var(--arena);
+        }
+
+.contenido-principal {
+    padding-top: 25px;
+    padding-bottom: 40px;
+    min-height: 80vh;
+}
+
+/* Botones */
+
+.btn-primary {
+    background-color: var(--azul-internacional);
+    border-color: var(--azul-internacional);
+    color: white;
+}
+
+    .btn-primary:hover {
+        background-color: var(--gris-grafito);
+        border-color: var(--gris-grafito);
+    }
+
+.btn-secondary {
+    background-color: var(--celeste-cielo);
+    border-color: var(--celeste-cielo);
+    color: #173B57;
+}
+
+    .btn-secondary:hover {
+        background-color: var(--azul-neblina);
+        border-color: var(--celeste-cielo);
+        color: #173B57;
+    }
+
+.btn-acento {
+    background-color: var(--coral-viajero);
+    border-color: var(--coral-viajero);
+    color: #303C46;
+}
+
+    .btn-acento:hover {
+        background-color: var(--arena);
+        border-color: var(--coral-viajero);
+        color: #303C46;
+    }
+
+/* Tarjetas y secciones */
+
+.card {
+    border: 1px solid var(--azul-neblina);
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.card-header {
+    background-color: var(--azul-neblina);
+    color: var(--azul-internacional);
+    font-weight: bold;
+}
+
+.tarjeta-modulo {
+    background-color: var(--azul-neblina);
+    border-radius: 8px;
+    padding: 20px;
+    height: 100%;
+}
+
+.seccion-secundaria {
+    background-color: var(--arena);
+    border-radius: 8px;
+    padding: 15px;
+}
+
+/* Formularios */
+
+.form-label {
+    font-weight: bold;
+    color: var(--gris-grafito);
+}
+
+.form-control,
+.form-select {
+    font-size: 15px;
+    border: 1px solid #aebbc4;
+    border-radius: 5px;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--azul-internacional);
+        box-shadow: 0 0 0 3px var(--azul-neblina);
+    }
+
+.campo-obligatorio {
+    color: #b42318;
+}
+
+/* Tablas */
+
+.table {
+    background-color: white;
+    font-size: 14px;
+}
+
+    .table thead th {
+        background-color: var(--azul-internacional);
+        color: white;
+        vertical-align: middle;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+/* Estados de los registros */
+
+.estado-activo {
+    background-color: #d1e7dd;
+    color: #146c43;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.estado-inactivo {
+    background-color: #e2e3e5;
+    color: var(--gris-grafito);
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+/* Accesibilidad */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--azul-internacional);
+    outline-offset: 3px;
+}
+
+.navbar-didi a:focus-visible {
+    outline-color: white;
+}
+
+/* Pie de página */
+
+.footer-didi {
+    background-color: var(--azul-internacional);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+/* Iconografía */
+
+.icono-modulo {
+    font-size: 30px;
+    color: var(--azul-internacional);
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.icono-alerta {
+    color: var(--coral-viajero);
+}
+
+.tarjeta-modulo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+    .tarjeta-modulo .btn {
+        margin-top: auto;
+    }
+/* Ajustes de presentación general */
+
+.navbar-didi .container-fluid {
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.navbar-didi .nav-link {
+    font-size: 14px;
+}
+
+.tarjeta-modulo {
+    border: 1px solid #c4d9e3;
+    transition: box-shadow 0.2s ease;
+}
+
+    .tarjeta-modulo:hover {
+        box-shadow: 0 4px 10px rgba(23, 59, 87, 0.12);
+    }
+
+    .tarjeta-modulo p {
+        line-height: 1.5;
+    }
+
+    .tarjeta-modulo .btn {
+        font-size: 14px;
+    }
+
+@media (max-width: 767px) {
+    .contenido-principal {
+        padding-top: 15px;
+        padding-bottom: 25px;
+    }
+
+    .navbar-didi .container-fluid {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .tarjeta-modulo {
+        padding: 15px;
+    }
+}

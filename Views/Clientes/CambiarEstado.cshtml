@@ -1,0 +1,120 @@
+﻿@model DidiViaja.Models.Cliente
+
+@{
+    ViewData["Title"] = Model.Activo
+        ? "Desactivar cliente"
+        : "Activar cliente";
+}
+
+<div class="mb-4">
+    <h1>
+        <i class="bi bi-person-gear" aria-hidden="true"></i>
+        @ViewData["Title"]
+    </h1>
+    <p>Confirme el cambio de estado del cliente seleccionado.</p>
+</div>
+
+<div class="card">
+
+    <div class="card-header">
+        <h2 class="mb-0">Información del cliente</h2>
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <strong>Nombre completo:</strong>
+                <p>@Model.Nombre @Model.Apellidos</p>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Correo electrónico:</strong>
+                <p>@Model.Correo</p>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Estado actual:</strong>
+
+                @if (Model.Activo)
+                {
+                    <span class="estado-activo">Activo</span>
+                }
+                else
+                {
+                    <span class="estado-inactivo">Inactivo</span>
+                }
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Nuevo estado:</strong>
+
+                @if (Model.Activo)
+                {
+                    <span class="estado-inactivo">Inactivo</span>
+                }
+                else
+                {
+                    <span class="estado-activo">Activo</span>
+                }
+            </div>
+
+        </div>
+
+        <div class="seccion-secundaria mb-4">
+
+            @if (Model.Activo)
+            {
+                <h2>Confirmar desactivación</h2>
+                <p>
+                    ¿Está segura de que desea desactivar este cliente?
+                </p>
+                <p class="mb-0">
+                    Su información y el historial de viajes y reservas
+                    se conservarán en el sistema.
+                </p>
+            }
+            else
+            {
+                <h2>Confirmar activación</h2>
+                <p class="mb-0">
+                    ¿Está segura de que desea activar nuevamente
+                    este cliente?
+                </p>
+            }
+
+        </div>
+
+        <form asp-action="CambiarEstado" method="post">
+
+            <input type="hidden" name="id" value="@Model.ClienteId" />
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <button type="submit" class="btn btn-acento">
+
+                    @if (Model.Activo)
+                    {
+                        <i class="bi bi-person-dash" aria-hidden="true"></i>
+                        <span>Confirmar desactivación</span>
+                    }
+                    else
+                    {
+                        <i class="bi bi-person-check" aria-hidden="true"></i>
+                        <span>Confirmar activación</span>
+                    }
+
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-x-circle" aria-hidden="true"></i>
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>

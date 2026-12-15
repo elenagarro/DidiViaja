@@ -1,0 +1,73 @@
+﻿
+@model DidiViaja.Models.Viaje
+@using DidiViaja.Controllers
+
+@{
+    ViewData["Title"] = "Detalle del viaje";
+
+    var cliente = ClientesController.ObtenerClientes()
+        .FirstOrDefault(c => c.ClienteId == Model.ClienteId);
+}
+
+<div class="contenido-principal">
+
+    <h2>Detalle del viaje</h2>
+    <p class="text-muted">Información general del viaje registrado.</p>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Nombre del viaje</dt>
+                <dd class="col-sm-8">@Model.NombreViaje</dd>
+
+                <dt class="col-sm-4">Cliente asociado</dt>
+                <dd class="col-sm-8">
+                    @(cliente != null
+                        ? cliente.Nombre + " " + cliente.Apellidos
+                        : "No disponible")
+                </dd>
+
+                <dt class="col-sm-4">Destino</dt>
+                <dd class="col-sm-8">@Model.Destino</dd>
+
+                <dt class="col-sm-4">Fecha de inicio</dt>
+                <dd class="col-sm-8">
+                    @Model.FechaInicio.ToString("dd/MM/yyyy")
+                </dd>
+
+                <dt class="col-sm-4">Fecha de finalización</dt>
+                <dd class="col-sm-8">
+                    @Model.FechaFin.ToString("dd/MM/yyyy")
+                </dd>
+
+                <dt class="col-sm-4">Estado</dt>
+                <dd class="col-sm-8">
+                    <span class="badge bg-info text-dark">@Model.Estado</span>
+                </dd>
+
+                <dt class="col-sm-4">Situación del registro</dt>
+                <dd class="col-sm-8">
+                    @(Model.Activo ? "Activo" : "Inactivo")
+                </dd>
+
+            </dl>
+
+            <div class="d-flex gap-2">
+                <a asp-action="Edit"
+                   asp-route-id="@Model.ViajeId"
+                   class="btn btn-acento">
+                    Editar viaje
+                </a>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Volver al listado
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>

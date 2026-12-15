@@ -1,0 +1,458 @@
+﻿
+@using DidiViaja.Models
+
+@{
+    ViewData["Title"] = "Consulta y Seguimiento de Viajes";
+
+    var viajes = ViewBag.Viajes as List<Viaje> ?? new List<Viaje>();
+    var viaje = ViewBag.ViajeSeleccionado as Viaje;
+    var cliente = ViewBag.Cliente as Cliente;
+    var acompanantes = ViewBag.Acompanantes as List<Acompanante> ?? new List<Acompanante>();
+    var reservas = ViewBag.Reservas as List<Reserva> ?? new List<Reserva>();
+}
+
+<div class="container-fluid py-4">
+
+    <!-- Encabezado -->
+    <div class="mb-4">
+        <h2 class="fw-bold">Consulta y Seguimiento de Viajes</h2>
+        <p class="text-muted">
+            Panel general para consultar el estado de los viajes,
+            clientes, acompañantes y servicios contratados.
+        </p>
+    </div>
+
+    <!-- RESUMEN GENERAL DE VIAJES -->
+    <h5 class="fw-bold mb-3">Resumen general de viajes</h5>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted">Total de viajes</div>
+                    <h2 class="fw-bold text-primary">
+                        @ViewBag.TotalViajes
+                    </h2>
+                    <small class="text-muted">Viajes activos registrados</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted">Planificados</div>
+                    <h2 class="fw-bold text-info">
+                        @ViewBag.ViajesPlanificados
+                    </h2>
+                    <small class="text-muted">Viajes por realizar</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted">En curso</div>
+                    <h2 class="fw-bold text-warning">
+                        @ViewBag.ViajesEnCurso
+                    </h2>
+                    <small class="text-muted">Viajes en desarrollo</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted">Finalizados</div>
+                    <h2 class="fw-bold text-success">
+                        @ViewBag.ViajesFinalizados
+                    </h2>
+                    <small class="text-muted">Viajes completados</small>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RESUMEN GENERAL DE RESERVAS -->
+    <h5 class="fw-bold mb-3">Resumen general de reservas y servicios</h5>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted">Total de reservas</div>
+                    <h3 class="fw-bold text-primary">
+                        @ViewBag.TotalReservasGenerales
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted">Pendientes</div>
+                    <h3 class="fw-bold text-warning">
+                        @ViewBag.ReservasPendientesGenerales
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted">Confirmadas</div>
+                    <h3 class="fw-bold text-success">
+                        @ViewBag.ReservasConfirmadasGenerales
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted">Completadas</div>
+                    <h3 class="fw-bold text-info">
+                        @ViewBag.ReservasCompletadasGenerales
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted">Canceladas</div>
+                    <h3 class="fw-bold text-secondary">
+                        @ViewBag.ReservasCanceladasGenerales
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SELECCIÓN DEL VIAJE -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">Consultar un viaje específico</h5>
+        </div>
+
+        <div class="card-body">
+            <form asp-controller="Seguimiento" asp-action="Index" method="get">
+                <div class="row align-items-end">
+
+                    <div class="col-md-9">
+                        <label class="form-label fw-semibold">
+                            Seleccionar viaje
+                        </label>
+
+                        <select name="viajeId" class="form-select">
+                            <option value="">Seleccione un viaje</option>
+
+                            @foreach (var item in viajes)
+                            {
+                                <option value="@item.ViajeId"
+                                        selected="@(ViewBag.ViajeSeleccionadoId != null &&
+                                        (int)ViewBag.ViajeSeleccionadoId == item.ViajeId)">
+                                    @item.NombreViaje - @item.Destino
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-3 mt-3 mt-md-0">
+                        <button type="submit" class="btn btn-primary w-100">
+                            Consultar viaje
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (viaje == null)
+    {
+        <div class="card shadow-sm border-0">
+            <div class="card-body text-center py-5">
+                <h5>Consulta individual de viajes</h5>
+                <p class="text-muted mb-0">
+                    Seleccione un viaje para consultar sus detalles,
+                    cliente, acompañantes y servicios contratados.
+                </p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- INFORMACIÓN GENERAL DEL VIAJE -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Información general del viaje</h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <small class="text-muted">Nombre del viaje</small>
+                        <h5>@viaje.NombreViaje</h5>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <small class="text-muted">Destino</small>
+                        <h5>@viaje.Destino</h5>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <small class="text-muted">Fecha de inicio</small>
+                        <p class="fw-semibold">
+                            @viaje.FechaInicio.ToString("dd/MM/yyyy")
+                        </p>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <small class="text-muted">Fecha de finalización</small>
+                        <p class="fw-semibold">
+                            @viaje.FechaFin.ToString("dd/MM/yyyy")
+                        </p>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <small class="text-muted">Estado</small>
+                        <p>
+                            <span class="badge bg-info text-dark">
+                                @viaje.Estado
+                            </span>
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- INFORMACIÓN DEL CLIENTE -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Información del cliente</h5>
+            </div>
+
+            <div class="card-body">
+                @if (cliente != null)
+                {
+                    <div class="row">
+
+                        <div class="col-md-4 mb-2">
+                            <small class="text-muted">Nombre completo</small>
+                            <p class="fw-semibold">
+                                @cliente.Nombre @cliente.Apellidos
+                            </p>
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <small class="text-muted">Correo electrónico</small>
+                            <p class="fw-semibold">@cliente.Correo</p>
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <small class="text-muted">Teléfono</small>
+                            <p class="fw-semibold">@cliente.Telefono</p>
+                        </div>
+
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">
+                        No se encontró información del cliente.
+                    </p>
+                }
+            </div>
+        </div>
+
+        <!-- ACOMPAÑANTES -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Acompañantes registrados para el cliente</h5>
+            </div>
+
+            <div class="card-body">
+                @if (acompanantes.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Viajes registrados</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var acompanante in acompanantes)
+                                {
+                                    <tr>
+                                        <td>
+                                            @acompanante.Nombre @acompanante.Apellidos
+                                        </td>
+                                        <td>@acompanante.Viajes</td>
+                                        <td>
+                                            <span class="badge bg-success">Activo</span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">
+                        No hay acompañantes activos registrados para este cliente.
+                    </p>
+                }
+            </div>
+        </div>
+
+        <!-- RESERVAS DEL VIAJE -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Reservas y servicios contratados</h5>
+            </div>
+
+            <div class="card-body">
+                @if (reservas.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Servicio</th>
+                                    <th>Proveedor</th>
+                                    <th>Fecha</th>
+                                    <th>Hora de inicio</th>
+                                    <th>Hora de finalización</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var reserva in reservas)
+                                {
+                                    <tr>
+                                        <td>@reserva.TipoServicio</td>
+                                        <td>@reserva.Proveedor</td>
+                                        <td>
+                                            @reserva.FechaServicio.ToString("dd/MM/yyyy")
+                                        </td>
+                                        <td>
+                                            @(reserva.HoraInicio.HasValue
+                                                ? reserva.HoraInicio.Value.ToString(@"hh\:mm")
+                                                : "-")
+                                        </td>
+                                        <td>
+                                            @(reserva.HoraFin.HasValue
+                                                ? reserva.HoraFin.Value.ToString(@"hh\:mm")
+                                                : "-")
+                                        </td>
+                                        <td>
+                                            @if (reserva.Estado == "Confirmada")
+                                            {
+                                                <span class="badge bg-success">Confirmada</span>
+                                            }
+                                            else if (reserva.Estado == "Pendiente")
+                                            {
+                                                <span class="badge bg-warning text-dark">Pendiente</span>
+                                            }
+                                            else if (reserva.Estado == "Completada")
+                                            {
+                                                <span class="badge bg-primary">Completada</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-secondary">
+                                                    @reserva.Estado
+                                                </span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">
+                        Este viaje no tiene reservas registradas.
+                    </p>
+                }
+            </div>
+        </div>
+
+        <!-- RESUMEN DE RESERVAS DEL VIAJE -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Estado de las reservas de este viaje</h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row text-center">
+
+                    <div class="col-6 col-md-3 mb-3">
+                        <h3 class="text-warning">
+                            @ViewBag.ReservasPendientes
+                        </h3>
+                        <small class="text-muted">Pendientes</small>
+                    </div>
+
+                    <div class="col-6 col-md-3 mb-3">
+                        <h3 class="text-success">
+                            @ViewBag.ReservasConfirmadas
+                        </h3>
+                        <small class="text-muted">Confirmadas</small>
+                    </div>
+
+                    <div class="col-6 col-md-3 mb-3">
+                        <h3 class="text-primary">
+                            @ViewBag.ReservasCompletadas
+                        </h3>
+                        <small class="text-muted">Completadas</small>
+                    </div>
+
+                    <div class="col-6 col-md-3 mb-3">
+                        <h3 class="text-secondary">
+                            @ViewBag.ReservasCanceladas
+                        </h3>
+                        <small class="text-muted">Canceladas</small>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTIVIDADES -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Actividades y recordatorios</h5>
+            </div>
+
+            <div class="card-body">
+                <p class="text-muted mb-0">
+                    Las actividades pendientes y completadas se mostrarán
+                    cuando se integre el módulo correspondiente.
+                </p>
+            </div>
+        </div>
+    }
+
+</div>

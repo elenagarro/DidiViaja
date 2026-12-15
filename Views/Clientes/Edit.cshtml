@@ -1,0 +1,123 @@
+﻿@model DidiViaja.Models.Cliente
+
+@{
+    ViewData["Title"] = "Editar cliente";
+}
+
+<div class="mb-4">
+    <h1>
+        <i class="bi bi-pencil" aria-hidden="true"></i>
+        Editar cliente
+    </h1>
+    <p>Actualice los datos personales y de contacto del cliente seleccionado.</p>
+</div>
+
+<div class="card">
+
+    <div class="card-header">
+        <h2 class="mb-0">Datos del cliente</h2>
+    </div>
+
+    <div class="card-body">
+
+        <form asp-action="Edit" method="post">
+
+            <input type="hidden" asp-for="ClienteId" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Nombre" class="form-label"></label>
+                    <span class="campo-obligatorio">*</span>
+
+                    <input asp-for="Nombre" class="form-control" />
+
+                    <span asp-validation-for="Nombre"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Apellidos" class="form-label"></label>
+                    <span class="campo-obligatorio">*</span>
+
+                    <input asp-for="Apellidos" class="form-control" />
+
+                    <span asp-validation-for="Apellidos"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Correo" class="form-label"></label>
+                    <span class="campo-obligatorio">*</span>
+
+                    <input asp-for="Correo"
+                           type="email"
+                           class="form-control" />
+
+                    <span asp-validation-for="Correo"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Telefono" class="form-label"></label>
+                    <span class="campo-obligatorio">*</span>
+
+                    <input asp-for="Telefono"
+                           type="tel"
+                           class="form-control" />
+
+                    <span asp-validation-for="Telefono"
+                          class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <div class="seccion-secundaria mb-3">
+
+                <strong>Estado actual:</strong>
+
+                @if (Model.Activo)
+                {
+                    <span class="estado-activo">Activo</span>
+                }
+                else
+                {
+                    <span class="estado-inactivo">Inactivo</span>
+                }
+
+                <p class="mt-2 mb-0">
+                    Para modificar el estado del cliente, utilice
+                    la opción correspondiente en el listado.
+                </p>
+
+            </div>
+
+            <p class="text-muted">
+                Los campos marcados con (*) son obligatorios.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle" aria-hidden="true"></i>
+                    Guardar cambios
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-x-circle" aria-hidden="true"></i>
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,78 @@
+﻿
+@model DidiViaja.Models.Reserva
+@using DidiViaja.Controllers
+
+@{
+    ViewData["Title"] = "Detalles de la reserva";
+    var viaje = ViajesController.ObtenerViajes()
+        .FirstOrDefault(v => v.ViajeId == Model.ViajeId);
+}
+
+<div class="contenido-principal">
+
+    <h2>Detalles de la reserva</h2>
+    <p class="text-muted">
+        Información del servicio asociado al viaje.
+    </p>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Viaje asociado</dt>
+                <dd class="col-sm-8">
+                    @(viaje != null ? viaje.NombreViaje : "No disponible")
+                </dd>
+
+                <dt class="col-sm-4">Tipo de servicio</dt>
+                <dd class="col-sm-8">@Model.TipoServicio</dd>
+
+                <dt class="col-sm-4">Proveedor</dt>
+                <dd class="col-sm-8">@Model.Proveedor</dd>
+
+                <dt class="col-sm-4">Fecha del servicio</dt>
+                <dd class="col-sm-8">
+                    @Model.FechaServicio.ToString("dd/MM/yyyy")
+                </dd>
+
+                <dt class="col-sm-4">Hora de inicio</dt>
+                <dd class="col-sm-8">
+                    @(Model.HoraInicio.HasValue
+                        ? Model.HoraInicio.Value.ToString(@"hh\:mm")
+                        : "No indicado")
+                </dd>
+
+                <dt class="col-sm-4">Hora de finalización</dt>
+                <dd class="col-sm-8">
+                    @(Model.HoraFin.HasValue
+                        ? Model.HoraFin.Value.ToString(@"hh\:mm")
+                        : "No indicado")
+                </dd>
+
+                <dt class="col-sm-4">Estado</dt>
+                <dd class="col-sm-8">
+                    <span class="badge bg-info text-dark">
+                        @Model.Estado
+                    </span>
+                </dd>
+
+            </dl>
+
+            <div class="d-flex gap-2">
+                <a asp-action="Edit"
+                   asp-route-id="@Model.ReservaId"
+                   class="btn btn-acento">
+                    Editar reserva
+                </a>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Volver al listado
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
