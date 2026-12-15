@@ -1,0 +1,232 @@
+﻿@{
+    ViewData["Title"] = "Gestión de actividades pendientes";
+}
+
+<div class="mb-4">
+    <h1>
+        <i class="bi bi-list-check" aria-hidden="true"></i>
+        Gestión de actividades pendientes
+    </h1>
+    <p>Organice y dé seguimiento a las tareas asociadas a cada viaje de Didi Viaja.</p>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h2 class="mb-0">Actividades registradas</h2>
+
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalRegistrar">
+                <i class="bi bi-plus-circle" aria-hidden="true"></i>
+                Registrar actividad
+            </button>
+        </div>
+    </div>
+
+    <div class="card-body">
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="alert alert-success" role="status">
+                @TempData["Mensaje"]
+            </div>
+        }
+
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">Viaje asociado</th>
+                        <th scope="col">Cliente</th>
+                        <th scope="col">Actividad</th>
+                        <th scope="col">Fecha límite</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Fila 1: Pendiente -->
+                    <tr>
+                        <td>Tour Europa Clásica</td>
+                        <td>María Fernanda Rojas</td>
+                        <td>Confirmar emisión de boletos aéreos</td>
+                        <td>20/12/2026</td>
+                        <td><span class="estado-inactivo">Pendiente</span></td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalConsultar">
+                                    <i class="bi bi-eye" aria-hidden="true"></i> Consultar
+                                </button>
+                                <button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#modalEditar">
+                                    <i class="bi bi-pencil" aria-hidden="true"></i> Editar
+                                </button>
+                                <form asp-action="SimularAccion" method="post" class="d-inline">
+                                    <input type="hidden" name="mensaje" value="La actividad fue marcada como completada." />
+                                    <button type="submit" class="btn btn-success btn-sm">
+                                        <i class="bi bi-check2-circle" aria-hidden="true"></i> Completar
+                                    </button>
+                                </form>
+                                <form asp-action="SimularAccion" method="post" class="d-inline">
+                                    <input type="hidden" name="mensaje" value="La actividad fue dada de baja conservando su historial." />
+                                    <button type="submit" class="btn btn-acento btn-sm">
+                                        <i class="bi bi-archive" aria-hidden="true"></i> Dar de baja
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Fila 2: Completada -->
+                    <tr>
+                        <td>Vacaciones Cancún Todo Incluido</td>
+                        <td>Carlos Eduardo Méndez</td>
+                        <td>Enviar voucher de hotel y traslados</td>
+                        <td>18/12/2026</td>
+                        <td><span class="estado-activo">Completada</span></td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalConsultar">
+                                    <i class="bi bi-eye" aria-hidden="true"></i> Consultar
+                                </button>
+                                <button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#modalEditar">
+                                    <i class="bi bi-pencil" aria-hidden="true"></i> Editar
+                                </button>
+                                <form asp-action="SimularAccion" method="post" class="d-inline">
+                                    <input type="hidden" name="mensaje" value="La actividad volvió a estado pendiente." />
+                                    <button type="submit" class="btn btn-outline-secondary btn-sm">
+                                        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reabrir
+                                    </button>
+                                </form>
+                                <form asp-action="SimularAccion" method="post" class="d-inline">
+                                    <input type="hidden" name="mensaje" value="La actividad fue dada de baja conservando su historial." />
+                                    <button type="submit" class="btn btn-acento btn-sm">
+                                        <i class="bi bi-archive" aria-hidden="true"></i> Dar de baja
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Fila 3: De baja (Historial) -->
+                    <tr class="text-muted">
+                        <td>Escapada Guanacaste</td>
+                        <td>Sofía Castro Mora</td>
+                        <td>Cotizar alquiler de vehículo 4x4</td>
+                        <td>10/12/2026</td>
+                        <td><span class="badge bg-secondary">De baja</span></td>
+                        <td>
+                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalConsultar">
+                                <i class="bi bi-eye" aria-hidden="true"></i> Consultar historial
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL REGISTRAR (RF-19) -->
+<div class="modal fade" id="modalRegistrar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="SimularAccion" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title">Registrar nueva actividad</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="mensaje" value="Actividad pendiente registrada correctamente." />
+                    <div class="mb-3">
+                        <label class="form-label">Viaje asociado</label>
+                        <select class="form-select" required>
+                            <option value="">Seleccione un viaje...</option>
+                            <option>Tour Europa Clásica - María Fernanda Rojas</option>
+                            <option>Vacaciones Cancún - Carlos Eduardo Méndez</option>
+                            <option>Escapada Guanacaste - Sofía Castro Mora</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Título de la actividad</label>
+                        <input type="text" class="form-control" placeholder="Ej. Revisar vigencia de pasaportes" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Descripción / Notas</label>
+                        <textarea class="form-control" rows="2" placeholder="Detalles adicionales de seguimiento"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Fecha límite</label>
+                        <input type="date" class="form-control" required />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar actividad</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- MODAL CONSULTAR (RF-20) -->
+<div class="modal fade" id="modalConsultar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Detalle de la actividad</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Viaje:</strong> Tour Europa Clásica</p>
+                <p><strong>Cliente:</strong> María Fernanda Rojas</p>
+                <p><strong>Actividad:</strong> Confirmar emisión de boletos aéreos</p>
+                <p><strong>Descripción:</strong> Verificar con la aerolínea la asignación de asientos y equipaje documentado antes del cierre.</p>
+                <p><strong>Fecha límite:</strong> 20/12/2026</p>
+                <p class="mb-0"><strong>Estado actual:</strong> Pendiente</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL EDITAR (RF-21) -->
+<div class="modal fade" id="modalEditar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="SimularAccion" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title">Actualizar actividad</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="mensaje" value="Información de la actividad actualizada correctamente." />
+                    <div class="mb-3">
+                        <label class="form-label">Viaje asociado</label>
+                        <select class="form-select" required>
+                            <option selected>Tour Europa Clásica - María Fernanda Rojas</option>
+                            <option>Vacaciones Cancún - Carlos Eduardo Méndez</option>
+                            <option>Escapada Guanacaste - Sofía Castro Mora</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Título de la actividad</label>
+                        <input type="text" class="form-control" value="Confirmar emisión de boletos aéreos" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Descripción / Notas</label>
+                        <textarea class="form-control" rows="2">Verificar con la aerolínea la asignación de asientos y equipaje documentado.</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Fecha límite</label>
+                        <input type="date" class="form-control" value="2026-12-20" required />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

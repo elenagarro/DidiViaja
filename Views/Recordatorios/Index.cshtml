@@ -1,0 +1,255 @@
+﻿@{
+    ViewData["Title"] = "Alertas y recordatorios";
+}
+
+<div class="mb-4">
+    <h1>
+        <i class="bi bi-bell" aria-hidden="true"></i>
+        Gestión de fechas importantes, alertas y recordatorios
+    </h1>
+    <p>Administre las fechas clave y supervise las alertas generadas para las reservas y actividades de cada viaje.</p>
+</div>
+
+<!-- Sección superior: Alertas generadas (RF-28 y RF-29) -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h2 class="h5 mb-0">
+            <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+            Alertas y recordatorios activos
+        </h2>
+    </div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="alert alert-warning mb-0 d-flex justify-content-between align-items-start" role="alert">
+                    <div>
+                        <strong><i class="bi bi-alarm"></i> Vence en 2 días:</strong> Pago final de hospedaje (Hotel Riu Cancún) — <em>Viaje: Vacaciones Cancún</em>.
+                    </div>
+                    <span class="badge bg-warning text-dark ms-2">Reserva</span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="alert alert-danger mb-0 d-flex justify-content-between align-items-start" role="alert">
+                    <div>
+                        <strong><i class="bi bi-exclamation-circle"></i> Vence hoy:</strong> Confirmar emisión de boletos aéreos — <em>Viaje: Tour Europa Clásica</em>.
+                    </div>
+                    <span class="badge bg-danger ms-2">Actividad</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabla principal: Fechas importantes registradas (RF-24 a RF-27) -->
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h2 class="mb-0">Fechas importantes registradas</h2>
+
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalRegistrarFecha">
+                <i class="bi bi-calendar-plus" aria-hidden="true"></i>
+                Registrar fecha importante
+            </button>
+        </div>
+    </div>
+
+    <div class="card-body">
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="alert alert-success" role="status">
+                @TempData["Mensaje"]
+            </div>
+        }
+
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">Viaje</th>
+                        <th scope="col">Relacionado con</th>
+                        <th scope="col">Descripción del evento</th>
+                        <th scope="col">Fecha importante</th>
+                        <th scope="col">Estado de alerta</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Fila 1: Alerta Activa -->
+                    <tr>
+                        <td>Vacaciones Cancún Todo Incluido</td>
+                        <td>Reserva (Hospedaje)</td>
+                        <td>Fecha límite para liquidar saldo del hotel</td>
+                        <td>17/12/2026</td>
+                        <td><span class="estado-activo">Alerta activa</span></td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalConsultarFecha">
+                                    <i class="bi bi-eye" aria-hidden="true"></i> Consultar
+                                </button>
+                                <button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#modalEditarFecha">
+                                    <i class="bi bi-pencil" aria-hidden="true"></i> Editar
+                                </button>
+                                <form asp-action="SimularAccion" method="post" class="d-inline">
+                                    <input type="hidden" name="mensaje" value="Recordatorio cancelado. Ya no generará alertas." />
+                                    <button type="submit" class="btn btn-acento btn-sm">
+                                        <i class="bi bi-bell-slash" aria-hidden="true"></i> Cancelar alerta
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Fila 2: Alerta Activa -->
+                    <tr>
+                        <td>Tour Europa Clásica</td>
+                        <td>Actividad pendiente</td>
+                        <td>Cierre de emisión de boletos Iberia</td>
+                        <td>15/12/2026</td>
+                        <td><span class="estado-activo">Alerta activa</span></td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalConsultarFecha">
+                                    <i class="bi bi-eye" aria-hidden="true"></i> Consultar
+                                </button>
+                                <button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#modalEditarFecha">
+                                    <i class="bi bi-pencil" aria-hidden="true"></i> Editar
+                                </button>
+                                <form asp-action="SimularAccion" method="post" class="d-inline">
+                                    <input type="hidden" name="mensaje" value="Recordatorio cancelado. Ya no generará alertas." />
+                                    <button type="submit" class="btn btn-acento btn-sm">
+                                        <i class="bi bi-bell-slash" aria-hidden="true"></i> Cancelar alerta
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Fila 3: Cancelada / De baja -->
+                    <tr class="text-muted">
+                        <td>Escapada Guanacaste</td>
+                        <td>Reserva (Transporte)</td>
+                        <td>Confirmación de traslado aeropuerto</td>
+                        <td>05/12/2026</td>
+                        <td><span class="estado-inactivo">Cancelada</span></td>
+                        <td>
+                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalConsultarFecha">
+                                <i class="bi bi-eye" aria-hidden="true"></i> Consultar
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL REGISTRAR FECHA (RF-24) -->
+<div class="modal fade" id="modalRegistrarFecha" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="SimularAccion" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title">Registrar fecha importante</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="mensaje" value="Fecha importante y recordatorio registrados correctamente." />
+                    <div class="mb-3">
+                        <label class="form-label">Viaje</label>
+                        <select class="form-select" required>
+                            <option value="">Seleccione un viaje...</option>
+                            <option>Tour Europa Clásica - María Fernanda Rojas</option>
+                            <option>Vacaciones Cancún - Carlos Eduardo Méndez</option>
+                            <option>Escapada Guanacaste - Sofía Castro Mora</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tipo de vínculo</label>
+                        <select class="form-select" required>
+                            <option>Reserva / Servicio</option>
+                            <option>Actividad pendiente</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Descripción del recordatorio</label>
+                        <input type="text" class="form-control" placeholder="Ej. Check-in en línea 24 horas antes" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Fecha importante</label>
+                        <input type="date" class="form-control" required />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar recordatorio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- MODAL CONSULTAR FECHA (RF-25) -->
+<div class="modal fade" id="modalConsultarFecha" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Detalle de fecha importante</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Viaje:</strong> Vacaciones Cancún Todo Incluido</p>
+                <p><strong>Relacionado con:</strong> Reserva (Hospedaje - Hotel Riu Cancún)</p>
+                <p><strong>Descripción:</strong> Fecha límite para liquidar saldo total del hotel antes de penalización.</p>
+                <p><strong>Fecha importante:</strong> 17/12/2026</p>
+                <p class="mb-0"><strong>Estado:</strong> Alerta activa</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL EDITAR FECHA (RF-26) -->
+<div class="modal fade" id="modalEditarFecha" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="SimularAccion" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title">Actualizar fecha importante</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="mensaje" value="Fecha importante y recordatorio actualizados correctamente." />
+                    <div class="mb-3">
+                        <label class="form-label">Viaje</label>
+                        <select class="form-select" required>
+                            <option selected>Vacaciones Cancún - Carlos Eduardo Méndez</option>
+                            <option>Tour Europa Clásica - María Fernanda Rojas</option>
+                            <option>Escapada Guanacaste - Sofía Castro Mora</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tipo de vínculo</label>
+                        <select class="form-select" required>
+                            <option selected>Reserva / Servicio</option>
+                            <option>Actividad pendiente</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Descripción del recordatorio</label>
+                        <input type="text" class="form-control" value="Fecha límite para liquidar saldo del hotel" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Fecha importante</label>
+                        <input type="date" class="form-control" value="2026-12-17" required />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
